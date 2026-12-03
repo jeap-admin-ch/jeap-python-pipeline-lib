@@ -7,6 +7,19 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Note: Please keep [publiccode.yml](publiccode.yml) in sync with this file.
 
+## [1.15.0] - 2026-12-03
+
+### Added
+
+- `send_dispatch_event`: optional `extra_client_payload` to add fields to the dispatch client payload.
+
+### Fixed
+
+- License check script: removed the no-op `--partial-match` flag from the `pip-licenses` call. `pip-licenses` 6.0.0
+  rejects it unless `--fail-on`, `--allow-only` or `--warn-on` is set, which broke the build.
+- License check script: ignore `setuptools` (MIT), which `pip-licenses` 6.0.0 no longer skips as a system package and
+  reports with an `UNKNOWN` license.
+
 ## [1.14.3] - 2026-11-27
 
 ### Changed

@@ -40,11 +40,12 @@ def check_licenses(target_python=None):
         'urllib3',              # MIT License – GitHub LICENSE.txt
         'zipp',                 # MIT License – PyPI und GitHub
         'idna',                 # BSD 3
-        'python-debian'         # GNU General Public License v2 or later – Debian Policy
+        'python-debian',        # GNU General Public License v2 or later – Debian Policy
+        'setuptools',           # MIT License – GitHub; pip-licenses 6 no longer ignores it as a system package
     ]
 
     # Run pip-licenses and save the output to a JSON file
-    command = ["pip-licenses", "--partial-match", "--from=mixed", "--format=json", "--output-file=licenses.json"]
+    command = ["pip-licenses", "--from=mixed", "--format=json", "--output-file=licenses.json"]
     add_args(command, ignored_packages, target_python)
 
     subprocess.run(command, check=True)
