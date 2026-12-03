@@ -2,7 +2,7 @@ import abc
 import os
 import requests
 import json
-from typing import Optional, List
+from typing import Any, Dict, List, Optional
 
 
 def send_dispatch_event(
@@ -11,7 +11,8 @@ def send_dispatch_event(
         stage: str,
         version: str,
         services: List[str],
-        event_type: str = "new-version-published"
+        event_type: str = "new-version-published",
+        extra_client_payload: Optional[Dict[str, Any]] = None
 ) -> None:
     """
     Sends a GitHub Repository Dispatch Event to trigger workflows.
@@ -26,12 +27,15 @@ def send_dispatch_event(
         version (str): The version of the deployment.
         services List[str]: A comma-separated list of services.
         event_type (str): The type of event to trigger (default: "new-version-published").
+        extra_client_payload (Optional[Dict[str, Any]]): Additional fields for the client payload, e.g.
+            {"approval": "PROJ-123"}. Must not redefine "stage", "services" or "version".
 
     Returns:
         None
 
     Raises:
         requests.exceptions.RequestException: If the request to the GitHub API fails.
+        ValueError: If extra_client_payload redefines a field the function sets itself.
     """
     github_token: Optional[str] = os.getenv('GITHUB_TOKEN')
 
@@ -45,6 +49,13 @@ def send_dispatch_event(
 
     if event_type == "new-version-published":
         client_payload["version"] = version
+
+    if extra_client_payload:
+        reserved = set(extra_client_payload) & set(client_payload) | (
+            {"version"} & set(extra_client_payload))
+        if reserved:
+            raise ValueError(f"extra_client_payload must not redefine: {', '.join(sorted(reserved))}")
+        client_payload.update(extra_client_payload)
 
     payload = {
         "event_type": event_type,
