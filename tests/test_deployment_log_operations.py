@@ -114,7 +114,6 @@ class TestDeploymentLogOperations(unittest.TestCase):
         image_tag_aws = "test-image-tag"
         git_tag_timestamp = "2023-10-01T10:00:00.000Z"
         maven_published = "1.0.0"
-        remedy_change_id = "test-remedy-id"
         aws_url = "https://example.com/aws"
         docker_coordinates = "docker-coordinates"
         artifact_url = "https://example.com/artifact"
@@ -125,7 +124,7 @@ class TestDeploymentLogOperations(unittest.TestCase):
         deployment_json = create_deployment_json(deployment_platform,
             actual_timestamp, system_name, app_name, cluster, deploy_stage, git_commit, git_commit_timestamp,
             version_control_url, pipeline_run_url, started_by, image_tag_aws, git_tag_timestamp, maven_published,
-            remedy_change_id, aws_url, docker_coordinates, artifact_url, deployment_log_url, dl_username, dl_password
+            aws_url, docker_coordinates, artifact_url, deployment_log_url, dl_username, dl_password
         )
 
         self.assertIn("startedAt", deployment_json)
@@ -136,7 +135,7 @@ class TestDeploymentLogOperations(unittest.TestCase):
         self.assertIn("componentVersion", deployment_json)
         self.assertIn("deploymentUnit", deployment_json)
         self.assertIn("changelog", deployment_json)
-        self.assertIn("remedyChangeId", deployment_json)
+        self.assertNotIn("remedyChangeId", deployment_json)
 
     @patch('src.jeap_pipeline.deployment_log_operations.get_previous_deployment_on_environment')
     @patch('subprocess.run')
@@ -219,15 +218,13 @@ class TestDeploymentLogOperations(unittest.TestCase):
         system_name = "TestSystem"
         component_name = "TestComponent"
         environment_name = "dev"
-        remedy_change_id = "CHG123456"
 
         undeployment_json = create_undeployment_json(
             started_at,
             started_by,
             system_name,
             component_name,
-            environment_name,
-            remedy_change_id
+            environment_name
         )
 
         self.assertIsInstance(undeployment_json, dict)
@@ -236,4 +233,4 @@ class TestDeploymentLogOperations(unittest.TestCase):
         self.assertEqual(undeployment_json["systemName"], system_name)
         self.assertEqual(undeployment_json["componentName"], component_name)
         self.assertEqual(undeployment_json["environmentName"], environment_name)
-        self.assertEqual(undeployment_json["remedyChangeId"], remedy_change_id)
+        self.assertNotIn("remedyChangeId", undeployment_json)

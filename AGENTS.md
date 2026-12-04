@@ -8,7 +8,7 @@ pipeline, read [README.md](README.md) and the [docs/](docs/) folder instead.
 `jeap-python-pipeline-lib` is a pure Python library (no CLI, no service) of helpers for jEAP CI/CD
 pipelines: AWS ECS deployment/undeployment checks, jEAP Deployment Log service integration, Pact
 Broker operations, Message Contract Service operations, business-process test orchestration, and
-GitHub / Remedy integrations. It is published to PyPI as `jeap-pipeline` and imported as
+GitHub integrations. It is published to PyPI as `jeap-pipeline` and imported as
 `jeap_pipeline`.
 
 ## Repository layout

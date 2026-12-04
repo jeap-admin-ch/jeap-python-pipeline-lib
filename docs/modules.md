@@ -62,13 +62,12 @@ test runs from a pipeline.
 | `start_multiple_test_cases` | Start several test cases (sequential or parallel) and collect the results. |
 | `PASS`, `NO_RESULT` | Result constants. |
 
-## Staging, dispatch and change management
+## Staging and dispatch
 
 | Symbol | Purpose |
 |---|---|
 | `get_next_deployment_stage` | Compute the next stage from the current stage and the automated-staging configuration. |
 | `send_dispatch_event` | Send a GitHub repository dispatch event to trigger a downstream workflow; optional `extra_client_payload` adds fields to the payload. |
-| `create_change_request_in_remedy`, `get_change_request_id_from_response` | Create a change request in Remedy and read its id from the response. |
 
 ## Documentation validation (jEAP doc service)
 
