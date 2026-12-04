@@ -225,7 +225,6 @@ class Deployment:
         component_version (ComponentVersion): The version of the component being deployed.
         deployment_unit (DeploymentUnit): The deployment unit.
         changelog (ChangeLog): The changelog for the deployment.
-        remedy_change_id (str): The remedy change ID.
         properties (dict): Additional properties of the deployment.
     """
     def __init__(self,
@@ -237,7 +236,6 @@ class Deployment:
                  component_version: ComponentVersion,
                  deployment_unit: DeploymentUnit,
                  changelog: ChangeLog,
-                 remedy_change_id: str,
                  properties: dict,
                  deployment_types: set[str]):
         self.started_at: str = started_at
@@ -248,12 +246,11 @@ class Deployment:
         self.component_version: ComponentVersion = component_version
         self.deployment_unit: DeploymentUnit = deployment_unit
         self.changelog: ChangeLog = changelog
-        self.remedy_change_id: str = remedy_change_id
         self.properties: dict = properties
         self.deployment_types = deployment_types
 
     def to_dict(self):
-        deployment_dict = to_json({
+        return to_json({
             "startedAt": self.started_at,
             "startedBy": self.started_by,
             "environmentName": self.environment_name,
@@ -265,19 +262,15 @@ class Deployment:
             "properties" : self.properties,
             "deploymentTypes": self.deployment_types
         })
-        if self.remedy_change_id:
-            deployment_dict["remedyChangeId"] = self.remedy_change_id
-        return deployment_dict
 
 
 class Undeployment:
-    def __init__(self, started_at, started_by, system_name, component_name, environment_name, remedy_change_id):
+    def __init__(self, started_at, started_by, system_name, component_name, environment_name):
         self.started_at = started_at
         self.started_by = started_by
         self.system_name = system_name
         self.component_name = component_name
         self.environment_name = environment_name
-        self.remedy_change_id = remedy_change_id
 
     def to_dict(self):
         return to_json({
@@ -285,8 +278,7 @@ class Undeployment:
             "startedBy": self.started_by,
             "systemName": self.system_name,
             "componentName": self.component_name,
-            "environmentName": self.environment_name,
-            "remedyChangeId": self.remedy_change_id
+            "environmentName": self.environment_name
         })
 
 

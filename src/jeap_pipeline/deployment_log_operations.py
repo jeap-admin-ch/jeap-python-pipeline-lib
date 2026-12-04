@@ -203,7 +203,6 @@ def create_deployment_json(deployment_platform: str,
                            image_tag: str,
                            git_tag_timestamp: str,
                            maven_published: str,
-                           remedy_change_id: str,
                            deployment_target_url: str,
                            docker_coordinates: str,
                            artifact_url: str,
@@ -228,7 +227,6 @@ def create_deployment_json(deployment_platform: str,
         image_tag (str): The image tag.
         git_tag_timestamp (str): The timestamp of the Git tag.
         maven_published (str): The Maven published version.
-        remedy_change_id (str): The remedy change ID.
         deployment_target_url (str): The Deployment Target URL.
         docker_coordinates (str): The coordinates of the deployment unit.
         artifact_url (str): The URL of the artifact.
@@ -276,7 +274,6 @@ def create_deployment_json(deployment_platform: str,
                                    component_version=component_version,
                                    deployment_unit=unit,
                                    changelog=changelog,
-                                   remedy_change_id=remedy_change_id,
                                    properties=None,
                                    deployment_types={"CODE"})
     return deployment_create.to_dict()
@@ -405,8 +402,7 @@ def create_undeployment_json(started_at: str,
                              started_by: str,
                              system_name: str,
                              component_name: str,
-                             environment_name: str,
-                             remedy_change_id: str):
+                             environment_name: str):
     """
     Create a JSON representation of an undeployment.
 
@@ -416,7 +412,6 @@ def create_undeployment_json(started_at: str,
         system_name (str): The name of the system.
         component_name (str): The name of the component being undeployed.
         environment_name (str): The environment from which the component is being undeployed.
-        remedy_change_id (str): The remedy change ID associated with the undeployment.
 
     Returns:
         dict: A dictionary representation of the undeployment.
@@ -425,6 +420,5 @@ def create_undeployment_json(started_at: str,
                                 started_by=started_by,
                                 system_name=system_name,
                                 component_name=component_name,
-                                environment_name=environment_name,
-                                remedy_change_id=remedy_change_id)
+                                environment_name=environment_name)
     return undeployment.to_dict()

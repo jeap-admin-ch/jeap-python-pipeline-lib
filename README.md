@@ -3,7 +3,7 @@
 `jeap-python-pipeline-lib` is a collection of reusable Python modules that standardize CI/CD pipeline
 operations in the **jEAP** context — ECS deployment checks on AWS, recording deployments in the jEAP
 Deployment Log service, Pact Broker `can-i-deploy` checks, Message Contract Service operations,
-business-process test runs, and GitHub / Remedy integrations.
+business-process test runs, and GitHub integrations.
 
 It is published to PyPI as [`jeap-pipeline`](https://pypi.org/project/jeap-pipeline/) and imported as
 `jeap_pipeline`. There is no CLI — pipelines call the functions from small Python steps.

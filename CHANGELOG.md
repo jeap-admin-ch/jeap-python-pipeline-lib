@@ -7,6 +7,18 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Note: Please keep [publiccode.yml](publiccode.yml) in sync with this file.
 
+## [2.0.0] - 2026-12-04
+
+### Removed
+
+- Remedy support: Remedy change requests are no longer created for deployments, the Deployment Log provides the
+  traceability of deployments.
+  - Removed the `remedy_operations` module with `create_change_request_in_remedy` and
+    `get_change_request_id_from_response`.
+  - Removed the `remedy_change_id` parameter from `create_deployment_json` and `create_undeployment_json`, and from the
+    `Deployment` and `Undeployment` models. Deployment and undeployment requests no longer contain `remedyChangeId`.
+    Callers passing `remedy_change_id` (positionally or by keyword) must drop the argument.
+
 ## [1.15.0] - 2026-12-03
 
 ### Added

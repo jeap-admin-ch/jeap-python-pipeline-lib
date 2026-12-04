@@ -1,7 +1,7 @@
 publiccodeYmlVersion: 0.4.0
 name: jeap-python-pipeline-lib
-softwareVersion: 1.15.0
-releaseDate: 2026-12-03
+softwareVersion: 2.0.0
+releaseDate: 2026-12-04
 applicationSuite: jEAP
 url: "https://github.com/jeap-admin-ch/jeap-python-pipeline-lib.git"
 landingURL: "https://github.com/jeap-admin-ch/jeap"
@@ -26,7 +26,7 @@ description:
       pipeline experience and to reduce duplication of effort across different projects.
     features:
       - Integration of CI/CD pipelines with the jEAP ecosystem (architecture repository service, message contracts, deployment log, test orchestrator)
-      - Integration with Pact Broker, Remedy
+      - Integration with Pact Broker
       - Support for GitOps deployments and automated staging
 legal:
   license: Apache-2.0
