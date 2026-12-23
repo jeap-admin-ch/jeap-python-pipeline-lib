@@ -151,26 +151,36 @@ demanded one to answer a structural question would be answering a different one.
 Only `.md` files are read; every other file of a set is a link target. A set whose `source-format` is `html` is
 not content-checked at all - a microsite is published as it is, in an iframe.
 
-| Code                         | What it means                                                                                  |
-|------------------------------|------------------------------------------------------------------------------------------------|
-| `INVALID_ENCODING`           | The file is not valid UTF-8, or carries a NUL byte                                             |
-| `MALFORMED_MARKDOWN`         | The file cannot be parsed as CommonMark at all                                                 |
-| `MALFORMED_FRONT_MATTER`     | The `---` block is never closed, is not valid YAML, carries one key twice, or is not a mapping |
-| `FORBIDDEN_FRONT_MATTER_KEY` | A front matter key outside the allowlist                                                       |
-| `INVALID_FRONT_MATTER_VALUE` | A sidebar-ordering key of the wrong shape, or `sidebar_after` and `sidebar_before` together    |
-| `DEAD_LINK`                  | A relative link or image target that resolves to no file in the set                            |
-| `LINK_WITHOUT_EXTENSION`     | A relative link to a page written without its `.md`                                            |
-| `LINK_OUT_OF_SET`            | A relative target that climbs out of the documentation folder                                  |
+| Code                         | What it means                                                                                                             |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| `INVALID_ENCODING`           | The file is not valid UTF-8, or carries a NUL byte                                                                        |
+| `MALFORMED_MARKDOWN`         | The file cannot be parsed as CommonMark at all                                                                            |
+| `MALFORMED_FRONT_MATTER`     | The `---` block is never closed, is not valid YAML, carries one key twice, or is not a mapping                            |
+| `FORBIDDEN_FRONT_MATTER_KEY` | A front matter key outside the allowlist                                                                                  |
+| `INVALID_FRONT_MATTER_VALUE` | A sidebar-ordering or `hide_table_of_contents` value of the wrong shape, or `sidebar_after` and `sidebar_before` together |
+| `DEAD_LINK`                  | A relative link or image target that resolves to no file in the set                                                       |
+| `LINK_WITHOUT_EXTENSION`     | A relative link to a page written without its `.md`                                                                       |
+| `LINK_OUT_OF_SET`            | A relative target that climbs out of the documentation folder                                                             |
 
 ### The front matter allowlist
 
 `title`, `description`, `sidebar_label`, `tags`, `keywords`, `sidebar_position`, `sidebar_after`,
-`sidebar_before` - everything a page legitimately says about itself, including where it sits among the items
-of its own chapter. Everything else is a finding, and `slug` is the one worth spelling out: front matter can
-change a document's URL, so an uploaded page could otherwise take over a route the doc service generates. The
-site is built with `onDuplicateRoutes: 'throw'`, so that fails the build of the whole part rather than the
-page. A page's identity and its URL come from the folder it sits in and from what the doc service writes beside
-it.
+`sidebar_before`, `hide_table_of_contents` - everything a page legitimately says about itself, including where
+it sits among the items of its own chapter and whether it offers a table of contents. Everything else is a
+finding, and `slug` is the one worth spelling out: front matter can change a document's URL, so an uploaded page
+could otherwise take over a route the doc service generates. The site is built with `onDuplicateRoutes: 'throw'`,
+so that fails the build of the whole part rather than the page. A page's identity and its URL come from the
+folder it sits in and from what the doc service writes beside it.
+
+### Hiding a page's table of contents
+
+`hide_table_of_contents: true` publishes the page without a table of contents - for a page whose headings are not
+worth navigating, such as a wide table or a matrix. The value must be `true` or `false`, in any case and quoted or
+not; anything else, including the YAML 1.1 booleans `yes`, `no`, `on` and `off`, is an
+`INVALID_FRONT_MATTER_VALUE`, since the doc service reads the value as text and would drop it.
+
+**The key needs a doc service ≥ 8.3.0.** An older one drops it from the front matter it reads, so the page is
+published with its table of contents - harmless.
 
 ### Ordering the pages of a chapter
 

@@ -7,6 +7,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Note: Please keep [publiccode.yml](publiccode.yml) in sync with this file.
 
+## [2.1.0] - 2026-12-23
+
+### Added
+
+- Documentation content validation: the front matter key `hide_table_of_contents` is allowed, so an uploaded page
+  can be published without a table of contents. Its value must be `true` or `false` (any case, quoted or not);
+  anything else is an `INVALID_FRONT_MATTER_VALUE`. The jEAP doc service keeps the key from 8.3.0.
+
 ## [2.0.0] - 2026-12-04
 
 ### Removed

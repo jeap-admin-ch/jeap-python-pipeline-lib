@@ -96,8 +96,9 @@ class FrontMatterTest(ContentValidationTestCase):
         finding = report.findings[0]
         self.assertIn("'slug' is not allowed", finding.message)
         self.assertIn("URL", finding.message)
-        self.assertIn("Allowed: description, keywords, sidebar_after, sidebar_before, "
-                      "sidebar_label, sidebar_position, tags, title.", finding.message)
+        self.assertIn("Allowed: description, hide_table_of_contents, keywords, sidebar_after, "
+                      "sidebar_before, sidebar_label, sidebar_position, tags, title.",
+                      finding.message)
         self.assertEqual(3, finding.line, "the line the key is written on, fence included")
 
     def test_sidebar_position_must_be_a_number(self):
@@ -146,6 +147,32 @@ class FrontMatterTest(ContentValidationTestCase):
         self.assertEqual([str(ContentFindingCode.INVALID_FRONT_MATTER_VALUE)], self.codes(report))
         self.assertIn("both set", report.findings[0].message)
         self.assertEqual(4, report.findings[0].line, "the line of the second of the two")
+
+    def test_hide_table_of_contents_true_is_accepted(self):
+        self.write("1-intro/goals.md", "---\ntitle: Goals\nhide_table_of_contents: true\n---\n")
+
+        self.assertTrue(self.validate("1-intro/goals.md").accepted)
+
+    def test_hide_table_of_contents_may_be_true_or_false_in_any_case(self):
+        # The doc service reads the value as text and keeps 'true' or 'false' in any case.
+        for value in ("true", "false", "True", "FALSE", "'true'", '"false"'):
+            self.write("1-intro/goals.md", f"---\nhide_table_of_contents: {value}\n---\n")
+
+            self.assertTrue(self.validate("1-intro/goals.md").accepted, value)
+
+    def test_hide_table_of_contents_that_is_not_a_boolean_is_refused(self):
+        # 'yes' and 'on' are booleans to PyYAML, but text the doc service would drop.
+        for value in ("sometimes", "yes", "on", "1", "[true]", "''", ""):
+            self.write("1-intro/goals.md",
+                       f"---\ntitle: Goals\nhide_table_of_contents: {value}\n---\n")
+
+            report = self.validate("1-intro/goals.md")
+
+            self.assertEqual([str(ContentFindingCode.INVALID_FRONT_MATTER_VALUE)],
+                             self.codes(report), value)
+            self.assertIn("'hide_table_of_contents' is", report.findings[0].message)
+            self.assertIn("neither true nor false", report.findings[0].message)
+            self.assertEqual(3, report.findings[0].line)
 
     def test_the_doc_service_checks_whether_the_reference_resolves_not_the_pipeline(self):
         self.write("1-intro/goals.md",
