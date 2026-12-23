@@ -1,10 +1,10 @@
 | Name               | Version    | License                                                      |
 |--------------------|------------|--------------------------------------------------------------|
 | PyYAML             | 6.0.5      | MIT; MIT License                                             |
-| Pygments           | 2.21.0     | BSD-2-Clause                                                 |
+| Pygments           | 2.21.1     | BSD-2-Clause                                                 |
 | backports.tarfile  | 1.2.0      | MIT License                                                  |
 | boto3              | 1.45.0     | Apache-2.0                                                   |
-| botocore           | 1.45.6     | Apache-2.0                                                   |
+| botocore           | 1.45.7     | Apache-2.0                                                   |
 | build              | 1.6.1      | MIT                                                          |
 | certifi            | 2026.11.20 | MPL-2.0; Mozilla Public License 2.0 (MPL 2.0)                |
 | charset-normalizer | 3.5.3      | MIT                                                          |
