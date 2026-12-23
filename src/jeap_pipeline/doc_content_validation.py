@@ -12,7 +12,7 @@ later, far away from the person who wrote the page:
 2. it parses as CommonMark, which is how the published site reads it;
 3. its front matter is a YAML mapping whose keys are on an allowlist, so a page cannot reach into
    how the site is assembled - `slug` above all, which would change the page's URL - and whose
-   sidebar-ordering values have the shape the doc service accepts;
+   sidebar-ordering and table-of-contents values have the shape the doc service accepts;
 4. every relative link and image resolves to a file in the same documentation set.
 
 Whether a page's `sidebar_after` or `sidebar_before` names an existing item is not checked here:
@@ -29,7 +29,7 @@ import math
 import posixpath
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, FrozenSet, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 from urllib.parse import unquote, urlparse
 
 import yaml
@@ -42,12 +42,19 @@ _SIDEBAR_POSITION = "sidebar_position"
 _SIDEBAR_AFTER = "sidebar_after"
 _SIDEBAR_BEFORE = "sidebar_before"
 
+# Whether a page offers no table of contents. The doc service reads every scalar as text and keeps
+# this key only when that text is `true` or `false`, in any case - so a YAML 1.1 boolean such as
+# `yes` or `on`, which PyYAML would read as `True`, is refused here as the doc service would drop it.
+_HIDE_TABLE_OF_CONTENTS = "hide_table_of_contents"
+_FLAG_TEXTS = ("true", "false")
+
 #: The front matter keys a page may carry. Everything a page legitimately says about itself -
 #: including where it sits among the items of its own chapter - and nothing that changes its
 #: identity or its URL, which come from the folder the page sits in.
 ALLOWED_FRONT_MATTER_KEYS: FrozenSet[str] = frozenset({
     "title", "description", "sidebar_label", "tags", "keywords",
     _SIDEBAR_POSITION, _SIDEBAR_AFTER, _SIDEBAR_BEFORE,
+    _HIDE_TABLE_OF_CONTENTS,
 })
 
 #: The most findings one report carries, matching the doc service's own default.
@@ -240,6 +247,7 @@ def _check_front_matter(path: str,
             "title and its description, one 'key: value' per line.", 1)]
 
     allowed = ", ".join(sorted(allowed_front_matter_keys))
+    scalar_texts = _scalar_texts(front_matter_text)
     findings = []
     for key in sorted(str(key) for key in parsed.keys()):
         if key not in allowed_front_matter_keys:
@@ -248,7 +256,7 @@ def _check_front_matter(path: str,
                 _forbidden_key_message(key, allowed),
                 _front_matter_key_line(front_matter_lines, key)))
         else:
-            problem = _front_matter_value_problem(key, parsed[key])
+            problem = _front_matter_value_problem(key, parsed[key], scalar_texts.get(key))
             if problem:
                 findings.append(ContentFinding(
                     ContentFindingCode.INVALID_FRONT_MATTER_VALUE, path, problem,
@@ -264,8 +272,31 @@ def _check_front_matter(path: str,
     return findings
 
 
-def _front_matter_value_problem(key: str, value: Any) -> Optional[str]:
-    """What is wrong with the value of a sidebar-ordering key, or `None` for any other key."""
+def _scalar_texts(front_matter_text: str) -> Dict[str, str]:
+    """
+    The text each top-level key's value is written as, for the keys whose value is a scalar.
+
+    The doc service reads every scalar as the text it is, not as the type YAML 1.1 resolves it to,
+    so a value whose meaning depends on that text is checked against the text.
+    """
+    node = yaml.compose(front_matter_text, Loader=_StrictSafeLoader)
+    if not isinstance(node, yaml.MappingNode):
+        return {}
+    return {key_node.value: value_node.value for key_node, value_node in node.value
+            if isinstance(key_node, yaml.ScalarNode) and isinstance(value_node, yaml.ScalarNode)}
+
+
+def _front_matter_value_problem(key: str, value: Any,
+                                scalar_text: Optional[str] = None) -> Optional[str]:
+    """
+    What is wrong with the value of a sidebar-ordering or table-of-contents key, or `None` for any
+    other key.
+    """
+    if key == _HIDE_TABLE_OF_CONTENTS:
+        if scalar_text is not None and scalar_text.strip().lower() in _FLAG_TEXTS:
+            return None
+        return (f"'{key}' is {value!r}, which is neither true nor false. Write 'true' to publish "
+                f"the page without a table of contents, or leave the key out.")
     if key == _SIDEBAR_POSITION:
         if _is_finite_number(value):
             return None
