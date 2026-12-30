@@ -3,8 +3,8 @@
 | PyYAML             | 6.0.5      | MIT; MIT License                                             |
 | Pygments           | 2.21.1     | BSD-2-Clause                                                 |
 | backports.tarfile  | 1.2.0      | MIT License                                                  |
-| boto3              | 1.45.0     | Apache-2.0                                                   |
-| botocore           | 1.45.7     | Apache-2.0                                                   |
+| boto3              | 1.45.6     | Apache-2.0                                                   |
+| botocore           | 1.45.10    | Apache-2.0                                                   |
 | build              | 1.6.1      | MIT                                                          |
 | certifi            | 2026.11.20 | MPL-2.0; Mozilla Public License 2.0 (MPL 2.0)                |
 | charset-normalizer | 3.5.3      | MIT                                                          |
@@ -17,7 +17,7 @@
 | jaraco.context     | 6.1.2      | MIT                                                          |
 | jmespath           | 1.1.0      | MIT; MIT License                                             |
 | keyring            | 25.7.0     | MIT                                                          |
-| markdown-it-py     | 4.3.0      | MIT License                                                  |
+| markdown-it-py     | 4.4.0      | MIT License                                                  |
 | mdurl              | 0.1.2      | MIT License                                                  |
 | nh3                | 0.3.8      | MIT                                                          |
 | packaging          | 26.4       | Apache-2.0 OR BSD-2-Clause                                   |
